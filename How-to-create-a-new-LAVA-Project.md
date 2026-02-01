@@ -1,0 +1,1 @@
+To convert an open-source project to LAVA, these are the current steps. We do want to enable support for CMake, but this will be done at a later date, but please feel free to submit a PR.
