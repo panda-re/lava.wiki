@@ -9,8 +9,14 @@ For now, this guide uses folder names in this repository, but LAVA is built to w
 
 2. **Common Issue**: LAVA does source code pre-processing between the configure step and the `make` step. However, if the configure step fails to generate some headers needed during the `make` step, LAVA will fail. Personally, I have compiled some larger projects and manually added the necessary pre-generated headers so that the [lava pre-process](https://github.com/panda-re/lava/blob/master/python/src/pyroclastic/data/makefile.fixup) step works.
 
+<img alt="image" src="https://github.com/user-attachments/assets/100b6ab7-80aa-450d-8880-bb416ecf1aef" />
+
+**Also, another thing to be careful about: if you have to install other dependency packages. Right now, LAVA has no way to factor this in as well.**
+
+You would see this error if you get messages like this,
+
 ## Setting up LAVA configurations
-3. You will need to create a JSON file of configurations for your project. Create a folder, and create a subfolder called inputs. This contains all the inputs you intend to run with your modified program, which will be injected with bugs. **The security bugs can only be injected based on the lines of code executed. The higher the code coverage of your inputs, the more places security bugs can be planted.
+3. You will need to create a JSON file of configurations for your project. Create a folder, and create a sub-folder called inputs. This contains all the inputs you intend to run with your modified program, which will be injected with bugs. **The security bugs can only be injected based on the lines of code executed. The higher the code coverage of your inputs, the more places security bugs can be planted.
 
 To create your JSON, it will look like something below
 
