@@ -25,13 +25,13 @@ RV indicates memory corruption
 Moving crashing input file to /mnt/c/Users/andre/OneDrive/Desktop/lava/target_injections/toy/crashes/testsmall-fuzzed-942.bin
 ```
 
--[] RET_BUFFER
--[] REL_WRITE
--[] PRINTF_LEAK
--[] MALLOC_OFF_BY_ONE
+- [] RET_BUFFER
+- [] REL_WRITE
+- [] PRINTF_LEAK
+- [] MALLOC_OFF_BY_ONE
 
 Chaff Bugs Confirmation
--[] CHAFF_STACK_UNUSED
--[] CHAFF_STACK_CONST
--[] CHAFF_HEAP_CONST
--[] CHAFF_DIVZERO
+- [] CHAFF_STACK_UNUSED
+- [] CHAFF_STACK_CONST
+- [] CHAFF_HEAP_CONST
+- [] CHAFF_DIVZERO
