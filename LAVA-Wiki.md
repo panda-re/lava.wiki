@@ -10,7 +10,8 @@ Download the LAVA Debian Package [here](https://github.com/panda-re/lava/release
 
 ## Current Bugs Functionality
 
-Checkmark means we know this works
+Checkmark means we know this works. To replicate the result, use the same project and check the logs for injection.
+
 - [X] BUG_PTR_ADD, see example with toy
 
 ```
