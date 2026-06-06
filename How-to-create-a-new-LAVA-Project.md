@@ -39,15 +39,15 @@ To create your JSON, it will look like something below
 ```
 
 Expected LAVA workflow:
-1. If there is a `configure` run the configure script.
-
-
+1. If there is a `configure` run the configure script, with any arguments. Note that LAVA will attempt to append this with a `--prefix={install_dir}`, so if your configure step breaks on the append, make sure to parametrize `{install_dir}` so LAVA knows where to put the installation 
 
 2. LAVA will implicitly run a `make lava-preprocess` right after configure, which updates the C source code with some necessary pre-processing for tainting.
 
 *Note: If the project links complex static/support libraries (like GNU Coreutils or `file`), you must ensure these libraries are already compiled cleanly BEFORE this pre-processing step occurs. See Common Pitfalls #1 for why we often include a baseline `make` at the end of Step 1 to protect these libraries.*
 
-3. Then it runs `make`. Sometim
+See [here](https://github.com/panda-re/lava/blob/master/python/src/pyroclastic/data/makefile.fixup)
+
+3. Then it runs `make`. Sometimes, as described before, you need to re-make some components, which are just the binary and not the entire project, then you just re-make the subsection and use the `-B` flag. 
 
 
 ### Common Pitfalls
@@ -58,4 +58,9 @@ Expected LAVA workflow:
 * Second, this is a common issue with some bigger projects that link static libraries, e.g., `file`. You do not want to pre-process the code that will be used to create the static libraries! You only want the executable code itself to be LAVA-tainted! That may also cause some crashing. This is exactly why sometimes there is a `make` step inside' configure' to build the libraries, right before the pre-process step, to avoid libraries being compiled incorrectly for LAVA. But if you add a make in the configure step, then you need to use the `{install_dir}` placement holder so the `--prefix` is correctly placed on the configure step and not the `make` step.
 
 2. 
+
+## Fuzzbench and LAVA
+To make life easier, a few of the binaries used for Fuzz bench are available; see the list of the forks here. It is identical to the original, just that the source code has been updated with LAVA to contain the security bugs.
+
+
 
