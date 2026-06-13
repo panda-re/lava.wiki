@@ -13,6 +13,7 @@ Download the LAVA Debian Package [here](https://github.com/panda-re/lava/release
 Checkmark means we know this works. To replicate the result, use the same project and check the logs for injection.
 
 - [X] BUG_PTR_ADD, see example with toy
+Looks like the implementation is somewhere [here](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/LavaMatchHandler.h#L214-L302)
 
 ```
 Validating bug 23 of 50 
@@ -27,9 +28,16 @@ Moving crashing input file to /mnt/c/Users/andre/OneDrive/Desktop/lava/target_in
 ```
 
 - [] RET_BUFFER
+LLVM implementation seems to be [here](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/PriQueryPointHandler.h#L114-L143)
+
 - [] REL_WRITE
+
+
 - [] PRINTF_LEAK
+LLVM implementation seems to be [here](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/ReadDisclosureHandler.h#L60-L84)
+
 - [] MALLOC_OFF_BY_ONE
+LLVM implementation seems to be [here](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/MallocOffByOneArgHandler.h#L40-L45)
 
 Chaff Bugs Confirmation
 - [] CHAFF_STACK_UNUSED
