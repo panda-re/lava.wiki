@@ -36,3 +36,15 @@ Chaff Bugs Confirmation
 - [] CHAFF_STACK_CONST
 - [] CHAFF_HEAP_CONST
 - [] CHAFF_DIVZERO
+
+## Download all relevant QCows
+Also, we highly suggest downloading the relevant PANDA QCows, as this can take some time on your first time running LAVA. The commands are provided here.
+
+```bash
+python3 -c "from pandare.qcows_internal import Qcows;Qcows.get_qcow('x86_64')"
+python3 -c "from pandare.qcows_internal import Qcows;Qcows.get_qcow('i386')"
+python3 -c "from pandare.qcows_internal import Qcows;Qcows.get_qcow('arm')"
+python3 -c "from pandare.qcows_internal import Qcows;Qcows.get_qcow('aarch64')"
+```
+
+
