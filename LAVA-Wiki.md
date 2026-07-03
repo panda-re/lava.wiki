@@ -27,11 +27,12 @@ RV indicates memory corruption
 Moving crashing input file to /mnt/c/Users/andre/OneDrive/Desktop/lava/target_injections/toy/crashes/testsmall-fuzzed-942.bin
 ```
 
-- [] RET_BUFFER
+- [] RET_BUFFER  
 LLVM implementation seems to be [here](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/PriQueryPointHandler.h#L114-L143)
 
-- [] REL_WRITE
-
+- [] REL_WRITE  
+Looks like the implementation is somewhere [here](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/LavaMatchHandler.h#L214-L302)
+. It uses the Three DUA Test, as seen [here](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/lavaTool.h#L358-L425) and [here](https://dl.acm.org/doi/pdf/10.1145/3433210.3453096#3b), the ACM CCS paper that discusses the 3 DUA test. 
 
 - [] PRINTF_LEAK
 LLVM implementation seems to be [here](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/ReadDisclosureHandler.h#L60-L84)
