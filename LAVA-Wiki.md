@@ -27,8 +27,49 @@ RV indicates memory corruption
 Moving crashing input file to /mnt/c/Users/andre/OneDrive/Desktop/lava/target_injections/toy/crashes/testsmall-fuzzed-942.bin
 ```
 
-- [] RET_BUFFER  
+- [X] RET_BUFFER  
 LLVM implementation seems to be [here](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/PriQueryPointHandler.h#L114-L143)
+
+```
+Validating bug 1 of 50 
+No known solution for bug with id=4
+Bug[4](type=BUG_RET_BUFFER, trigger=9, atp=1)
+fuzzed = [/mnt/c/Users/andre/OneDrive/Desktop/lava/target_injections/toy/generated-inputs/testsmall-fuzzed-4.bin]
+Run modified program: /mnt/c/Users/andre/OneDrive/Desktop/lava/target_injections/toy/bugs/2/toy/lava-install/bin/toy /mnt/c/Users/andre/OneDrive/Desktop/lava/target_injections/toy/generated-inputs/testsmall-fuzzed-4.bin
+[*] Running: /mnt/c/Users/andre/OneDrive/Desktop/lava/target_injections/toy/bugs/2/toy/lava-install/bin/toy /mnt/c/Users/andre/OneDrive/Desktop/lava/target_injections/toy/generated-inputs/testsmall-fuzzed-4.bin (Log: Memory Capture)
+retval = -11
+:type_1 + bug.type
+RV indicates memory corruption
+Moving crashing input file to /mnt/c/Users/andre/OneDrive/Desktop/lava/target_injections/toy/crashes/testsmall-fuzzed-4.bin
+```
+
+It is a bit too easy to spot, it is just injected assembly, alas
+```C
+if ((0x61486171 == data_flow[2])) {
+({
+#ifdef __aarch64__
+__asm__("mov sp, %0\n\tldr x30, [sp], #8\n\tret" : : "rm" (((const unsigned char *)((*f)._IO_write_ptr) + 4)))
+#endif
+; 
+#ifdef __arm__
+__asm__("mov sp, %0\n\tldmfd sp!, {pc}" : : "rm" (((const unsigned char *)((*f)._IO_write_ptr) + 4)))
+#endif
+; 
+#ifdef __x86_64__
+__asm__("movq %0, %%rsp\n\tret" : : "rm" (((const unsigned char *)((*f)._IO_write_ptr) + 4)))
+#endif
+; 
+#ifdef __i386__
+__asm__("movl %0, %%esp\n\tret" : : "rm" (((const unsigned char *)((*f)._IO_write_ptr) + 4)))
+#endif
+;});
+}
+printf("File timestamp: %u\n", head.timestamp);
+    if (((*f)._IO_read_ptr)) {
+DFLOG(24, *(const unsigned int *)((*f)._IO_read_ptr));
+}
+```
+
 
 - [] REL_WRITE  
 Looks like the implementation is somewhere [here](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/LavaMatchHandler.h#L214-L302)
