@@ -11,7 +11,7 @@ Update the source code to write the [attack point hypercall](https://github.com/
 
 [Printf Attack Point](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/ReadDisclosureHandler.h#L67-L68)
 
-[General Memory Corruption]()
+[General Memory Corruption](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/LavaMatchHandler.h#L263-L267)
 
 
 ### Step 2 - PANDA captures Hypercall
