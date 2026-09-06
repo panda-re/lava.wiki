@@ -1,14 +1,12 @@
-# Detailed Review of Bug Creation
+# Attack Point: defining where to exploit the vulnerability
 
-## Attack Point: defining where to exploit the vulnerability
-
-### PANDA captures Hypercall
+## PANDA captures Hypercall
 The Attack Point in the Query step is defined [here](https://github.com/panda-re/lava/blob/master/tools/include/pirate_mark_lava.h#L17-L28), and the matching PANDA code is [here on the attack_point function](https://github.com/panda-re/panda/blob/dev/panda/plugins/pri_taint/pri_taint.cpp#L395-L409), 
 where it just writes the data to the PANDA log.
 
 When updating the source code to track [Attack Points, LAVA uses the LavaAtpQuery function to create the function for Attack Point Hypercall](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/LavaMatchHandler.h#L204-L212)
 
-### Attack Point Types and how to assign them on the Query Step
+## Attack Point Types and how to assign them on the Query Step
 The attack point type has an enum, defined [in C++](https://github.com/panda-re/lava/blob/master/tools/lavaODB/include/lava.hxx#L452-L460); there is an identical duplicate in Python.
 
 The following code creates the Attack Point for querying the source code:
@@ -58,16 +56,16 @@ When true, `printf` receives `&x` where `%d` expects an `int` value, creating a 
 
 So when something like `malloc(sizeof(file_entry)` is found, it would add an attack point as follows `malloc(sizeof(file_entry) + ({vm_lava_attack_point(17, 0, 5); 0;}));` to query. But when it comes time to inject the bug, it modifies the input value to be lower than expected to cause a memory error.
 
-## Dua
+# Dua
 
-### Defining a Dua in Taint Step
+## Defining a Dua in Taint Step
 The variables are tainted [here](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/PriQueryPointHandler.h#L282-L289). The code [here](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/MatchFinder.h#L100-L109) determines which variables to taint.
 
-### Updating the PANDA Log
+## Updating the PANDA Log
 Every call in PANDA creates a PANDA log entry for `taintQueryPri`.
 
-### Injection information (Chaff and the Ret Buffer Bug)
+## Injection information (Chaff and the Ret Buffer Bug)
 
-## Injection
+# Injection
 
 The first step is to define various functions and macros at the very top; see [here](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/MatchFinder.h#L162-L262), followed by changes from pre-processing.
