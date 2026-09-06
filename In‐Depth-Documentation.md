@@ -1,27 +1,34 @@
 # Detailed Review of Bug Creation
 
-## Attack Point: Collected and found in the Taint Step.
+## Attack Point: defining where to exploit the vulnerability
 
-### Step 1 - Finding and Labeling Attack Points
-The following code creates the Attack Point:
+### PANDA captures Hypercall
+The Attack Point in the Query step is defined [here](https://github.com/panda-re/lava/blob/master/tools/include/pirate_mark_lava.h#L17-L28), and the matching PANDA code is [here on the attack_point function](https://github.com/panda-re/panda/blob/dev/panda/plugins/pri_taint/pri_taint.cpp#L395-L409), 
+where it just writes the data to the PANDA log.
 
-Update the source code to write the [attack point hypercall](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/LavaMatchHandler.h#L204-L212). Then you have three calls to make an attack point
+### Attack Point Types and how to assign them on the Query Step
+The attack point type has an enum, defined [in C++](https://github.com/panda-re/lava/blob/master/tools/lavaODB/include/lava.hxx#L452-L460), there is an identical duplicate in Python.
 
-[Malloc Attack Point](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/MallocOffByOneArgHandler.h#L50) get matched to functions with the name [malloc](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/MatchFinder.h#L155-L159)
+The following code creates the Attack Point for querying the source code:
 
-[Printf Attack Point](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/ReadDisclosureHandler.h#L67-L68) is matched to functions with the name [printf that have more than 1 argument](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/MatchFinder.h#L148-L153).
+Update the source code to write the [attack point hypercall with the function, called LavaAtpQuery](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/LavaMatchHandler.h#L204-L212).
 
-LAVA targets `printf` call sites (global `::printf`) and, for selected arguments, injects a conditional rewrite, e.g. `int x = secret_value; printf("value=%d\n", x);` gets converted to `c int x = secret_value; printf("value=%d\n", (LAVA_TEST(bug) ? &x : x));`
+[Type 0 - Function Arg](), uses this generic [AttackExpression function, which calls LavaAtpQuery](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/LavaMatchHandler.h#L214-L302)
+
+[Type 1 - Pointer Read](), uses this generic [AttackExpression function, which calls LavaAtpQuery](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/LavaMatchHandler.h#L214-L302)
+
+[Type 2 - Pointer Write](), uses this generic [AttackExpression function, which calls LavaAtpQuery](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/LavaMatchHandler.h#L214-L302)
+
+[Type 3 - Query Point](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/PriQueryPointHandler.h#L302-L310), so technically, this Attack Point is defined when creating DUAs. 
+
+[Type 4 - Printf Attack Point](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/ReadDisclosureHandler.h#L67-L68) is matched to functions with the name [printf that have more than 1 argument](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/MatchFinder.h#L148-L153).
+
+LAVA targets `printf` call sites (global `::printf`) and, for selected arguments, injects a conditional rewrite, e.g., `int x = secret_value; printf("value=%d\n", x);` gets converted to `c int x = secret_value; printf("value=%d\n", (LAVA_TEST(bug) ? &x : x));`
 
 When `LAVA_TEST(bug)` is false, behavior is normal.  
 When true, `printf` receives `&x` where `%d` expects an `int` value, creating a varargs type mismatch. This can leak unintended data (or crash), which is why it is treated as a read-disclosure style bug.
 
-[General Memory Corruption](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/LavaMatchHandler.h#L263-L267). Technically, the code to modify the source code is in the `AttackExpression` [function](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/LavaMatchHandler.h#L219)
-
-
-### Step 2 - PANDA captures Hypercall
-The Attack Point in Query step is defined [here](https://github.com/panda-re/lava/blob/master/tools/include/pirate_mark_lava.h#L17-L28), and the matching PANDA code is [here on the attack_point function](https://github.com/panda-re/panda/blob/dev/panda/plugins/pri_taint/pri_taint.cpp#L395-L409), 
-where it just writes the data to the PANDA log.
+[Type 5 - Malloc Attack Point](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/MallocOffByOneArgHandler.h#L50) get matched to functions with the name [malloc](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/MatchFinder.h#L155-L159)
 
 ## Dua
 
