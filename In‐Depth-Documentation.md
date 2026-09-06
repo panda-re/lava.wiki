@@ -19,9 +19,31 @@ LavaTool first reads the `fninstr` file, which lists whitelisted functions that 
 
 [Type 1 - Pointer Read](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/MemoryAccessHandler.h) uses this generic [AttackExpression function, which calls LavaAtpQuery](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/LavaMatchHandler.h#L214-L302)
 
+This attack point matches any array indexing or pointer dereference expression (x[i], *p, or arr[offset]) where the memory location is being read (i.e., it does not appear on the left-hand side of an assignment).
 
+```C
+// Original
+FILE *f = fopen(argv[1], "rb");
+
+// Injected Query Point
+FILE *f = fopen(argv[1 + ({vm_lava_attack_point(44, 0, 1); 0;})], "rb");
+```
+
+Bug Injection Impact: During Phase II, LAVA modifies the index or pointer arithmetic offset using DUA bytes (index + offset). When triggered, this causes an Out-of-Bounds (OOB) Read, allowing an attacker to leak sensitive memory off the stack/heap or trigger a segmentation fault.
 
 [Type 2 - Pointer Write](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/MemoryAccessHandler.h) uses this generic [AttackExpression function, which calls LavaAtpQuery](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/LavaMatchHandler.h#L214-L302)
+
+This attack point matches array indexing or pointer dereference expressions (x[i] = val or *p = val) where memory is being written to. The AST matcher detects this when the rhs (right-hand side) node of an assignment expression is bound.
+
+```C
+// Original
+buffer[i] = data;
+
+// Injected Query Point
+buffer[i + ({vm_lava_attack_point(52, 0, 2); 0;})] = data;
+```
+
+Bug Injection Impact: During Phase II, corrupting the index expression forces the program to write data to an unintended memory address. This creates an Out-of-Bounds (OOB) Write, allowing corrupted execution state, stack/heap buffer overflows, or arbitrary code execution.
 
 [Type 3 - Query Point](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/PriQueryPointHandler.h#L302-L310), so technically, this Attack Point is defined when creating DUAs. 
 
