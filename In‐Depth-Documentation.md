@@ -6,6 +6,8 @@
 The Attack Point in the Query step is defined [here](https://github.com/panda-re/lava/blob/master/tools/include/pirate_mark_lava.h#L17-L28), and the matching PANDA code is [here on the attack_point function](https://github.com/panda-re/panda/blob/dev/panda/plugins/pri_taint/pri_taint.cpp#L395-L409), 
 where it just writes the data to the PANDA log.
 
+When updating the source code to track [Attack Points, LAVA uses LavaAtpQuery function to create the function for Attack Point Hyerpcall](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/LavaMatchHandler.h#L204-L212)
+
 ### Attack Point Types and how to assign them on the Query Step
 The attack point type has an enum, defined [in C++](https://github.com/panda-re/lava/blob/master/tools/lavaODB/include/lava.hxx#L452-L460), there is an identical duplicate in Python.
 
@@ -33,7 +35,7 @@ When true, `printf` receives `&x` where `%d` expects an `int` value, creating a 
 ## Dua
 
 ### Defining a Dua in Taint Step
-The variables are tainted [here](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/PriQueryPointHandler.h#L282-L289). The code [here](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/MatchFinder.h#L100-L109) is how it finds what to taint.
+The variables are tainted [here](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/PriQueryPointHandler.h#L282-L289). The code [here](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/MatchFinder.h#L100-L109) determines which variables to taint.
 
 ### Updating the PANDA Log
 Every call in PANDA creates a PANDA log entry for `taintQueryPri`.
