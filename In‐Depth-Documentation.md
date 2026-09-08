@@ -76,19 +76,32 @@ LAVA uses Clang AST Matchers and the Clang Rewriter API to insert `vm_lava_pri_q
 
 Note that it is the [PANDA hypercall](https://github.com/panda-re/panda/blob/dev/panda/plugins/pri_taint/pri_taint.cpp) that pauses execution and computes taint analysis of in-scope variables, etc.
 
-## Understanding the PANDA Log
+## Understanding the PANDA Log in generating DUAs
 Every `vm_lava_pri_query_point hypercall` in PANDA creates at least one PANDA log entry for `taintQueryPri`. To see the full PANDA log, see the full [toy trace](https://andrewquijano.github.io/files/panda_logs/queries-toy.json)
 
 1. Address line mis-match on pre-process to final taint/injection
 
-2. Show how data is processed (first two taints), with examples
+2. Show how data is processed (first two taintquery), with examples from the JSON
 
 3. Explain the Unique Labelset
 
-4. 
+4. Explain the TCN and Liveness how its obtained from PANDA.
 
-## Injection information (Chaff and the Ret Buffer Bug)
+## Dua Bytes
+
+# Bug Generation: From ATPs and DUAs
 
 # Injection
 
 The first step is to define various functions and macros at the very top; see [here](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/MatchFinder.h#L162-L262), followed by changes from pre-processing.
+
+## Creating Dataflow
+A Key step is to create the data_flow array. To do this, it had to update the source code in various spots. First, it leverages the generalized [AddArgGen](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/LavaMatchHandler.h#L99-L135) function and applies it to various locations.
+
+| AST Node | Target Code Element | Rewritten Example | Code
+| :--- | :--- | :--- | :--- |
+| **`FunctionDecl`** | Real function prototypes/definitions | `void foo(int x)` -> `void foo(int *data_flow, int x)` | [code]()
+| **`FieldDecl`** | Struct/union function pointer members | `struct { int (*cb)(int); }` -> `struct { int (*cb)(int *data_flow, int); }` | [code](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/FieldDeclArgAdditionHandler.h)
+| **`VarDecl`** | Standalone function pointer variables | `int (*fp)(int);` -> `int (*fp)(int *data_flow, int);` | [code](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/VarDeclArgAdditionHandler.h)
+
+
