@@ -79,6 +79,14 @@ Note that it is the [PANDA hypercall](https://github.com/panda-re/panda/blob/dev
 ## Understanding the PANDA Log
 Every `vm_lava_pri_query_point hypercall` in PANDA creates at least one PANDA log entry for `taintQueryPri`. To see the full PANDA log, see the full [toy trace](https://andrewquijano.github.io/files/panda_logs/queries-toy.json)
 
+1. Address line mis-match on pre-process to final taint/injection
+
+2. Show how data is processed (first two taints), with examples
+
+3. Explain the Unique Labelset
+
+4. 
+
 ## Injection information (Chaff and the Ret Buffer Bug)
 
 # Injection
