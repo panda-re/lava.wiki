@@ -76,8 +76,9 @@ LAVA uses Clang AST Matchers and the Clang Rewriter API to insert `vm_lava_pri_q
 
 Note that it is the [PANDA hypercall](https://github.com/panda-re/panda/blob/dev/panda/plugins/pri_taint/pri_taint.cpp) that pauses execution and computes taint analysis of in-scope variables, etc.
 
-## Updating the PANDA Log
-Every `vm_lava_pri_query_point hypercall` in PANDA creates a PANDA log entry for `taintQueryPri`.
+## Understanding the PANDA Log
+Every `vm_lava_pri_query_point hypercall` in PANDA creates at least one PANDA log entry for `taintQueryPri`. To see the full PANDA log, see the full [toy trace](https://andrewquijano.github.io/files/panda_logs/queries-toy.json)
+
 
 ## Injection information (Chaff and the Ret Buffer Bug)
 
