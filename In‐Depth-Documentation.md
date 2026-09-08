@@ -100,8 +100,15 @@ A Key step is to create the data_flow array. To do this, it had to update the so
 
 | AST Node | Target Code Element | Rewritten Example | Code
 | :--- | :--- | :--- | :--- |
-| **`FunctionDecl`** | Real function prototypes/definitions | `void foo(int x)` -> `void foo(int *data_flow, int x)` | [code]()
+| **`FunctionDecl`** | Real function prototypes/definitions | `void foo(int x)` -> `void foo(int *data_flow, int x)` | [code](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/FuncDeclArgAdditionHandler.h)
 | **`FieldDecl`** | Struct/union function pointer members | `struct { int (*cb)(int); }` -> `struct { int (*cb)(int *data_flow, int); }` | [code](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/FieldDeclArgAdditionHandler.h)
 | **`VarDecl`** | Standalone function pointer variables | `int (*fp)(int);` -> `int (*fp)(int *data_flow, int);` | [code](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/VarDeclArgAdditionHandler.h)
 
+The FunctionDecl also does the following:
+1. Add new chaff variables to track the stack address throughout program execution
+2. In the main function, it initializes the dataflow as shown in an example below:
+```C
+int data[35] = {0};
+int *data_flow= &data;
+```
 
