@@ -63,22 +63,21 @@ The variables are tainted [here](https://github.com/panda-re/lava/blob/master/to
 
 LAVA uses Clang AST Matchers and the Clang Rewriter API to insert `vm_lava_pri_query_point hypercall` invocations into the target C source code during compile-time parsing.
 
-    1. AST Matching: The matcher stmt(hasParent(compoundStmt())) traverses the C AST and locates every individual statement inside a block/scope { ... }, binding each matched node to the key "stmt".
+1. AST Matching: The matcher stmt(hasParent(compoundStmt())) traverses the C AST and locates every individual statement inside a block/scope { ... }, binding each matched node to the key "stmt".
 
-    2. Handler Callback: For every matched statement, Clang invokes PriQueryPointHandler::handle(). The handler extracts the statement's location (filename and line number) from the Clang SourceManager.
+2. Handler Callback: For every matched statement, Clang invokes PriQueryPointHandler::handle(). The handler extracts the statement's location (filename and line number) from the Clang SourceManager.
 
-    3. Hypercall String Construction: The handler generates a string representation of the hypercall, formatting it as a standard C function call:
-    ```C
-    ; vm_lava_pri_query_point(ast_loc_id, line_num, lava_chaff_var_2);
-    ```
+3. Hypercall String Construction: The handler generates a string representation of the hypercall, formatting it as a standard C function call:
+```C
+; vm_lava_pri_query_point(ast_loc_id, line_num, lava_chaff_var_2);
+```
 
-    4. Source Rewriting: LAVA passes the generated string to Clang's source-rewriting engine (Mod.Change(toSiphon).InsertBefore(...)), which places the hypercall text directly into the source buffer immediately before the target statement.
+4. Source Rewriting: LAVA passes the generated string to Clang's source-rewriting engine (Mod.Change(toSiphon).InsertBefore(...)), which places the hypercall text directly into the source buffer immediately before the target statement.
 
 Note that it is the [PANDA hypercall](https://github.com/panda-re/panda/blob/dev/panda/plugins/pri_taint/pri_taint.cpp) that pauses execution and computes taint analysis of in-scope variables, etc.
 
 ## Understanding the PANDA Log
 Every `vm_lava_pri_query_point hypercall` in PANDA creates at least one PANDA log entry for `taintQueryPri`. To see the full PANDA log, see the full [toy trace](https://andrewquijano.github.io/files/panda_logs/queries-toy.json)
-
 
 ## Injection information (Chaff and the Ret Buffer Bug)
 
