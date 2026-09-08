@@ -97,9 +97,9 @@ Also, analyze the following C files:
 
 ## Dua Bytes
 
-# Bug Generation: From ATPs and 
+# Bug Generation: From ATPs and DUAs
+Currently, LAVA attempts to create a Bug once an attack point is found.
 
-DUAs
 
 # Injection
 
