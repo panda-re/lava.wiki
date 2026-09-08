@@ -79,7 +79,15 @@ Note that it is the [PANDA hypercall](https://github.com/panda-re/panda/blob/dev
 ## Understanding the PANDA Log in generating DUAs
 Every `vm_lava_pri_query_point hypercall` in PANDA creates at least one PANDA log entry for `taintQueryPri`. To see the full PANDA log, see the full [toy trace](https://andrewquijano.github.io/files/panda_logs/queries-toy.json)
 
-1. Address line mis-match on pre-process to final taint/injection
+Also, analyze the following C files:
+
+[toy-preproc.txt](https://github.com/user-attachments/files/31965814/toy-preproc.txt)
+
+[toy-query.txt](https://github.com/user-attachments/files/31965833/toy-query.txt)
+
+[toy-injected.txt](https://github.com/user-attachments/files/31965837/toy-injected.txt)
+
+1. **Addressing line mismatch:** the first step is to pre-process the code; see `toy-preproc.c` as an example.
 
 2. Show how data is processed (first two taintquery), with examples from the JSON
 
@@ -89,7 +97,9 @@ Every `vm_lava_pri_query_point hypercall` in PANDA creates at least one PANDA lo
 
 ## Dua Bytes
 
-# Bug Generation: From ATPs and DUAs
+# Bug Generation: From ATPs and 
+
+DUAs
 
 # Injection
 
