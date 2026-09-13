@@ -11,7 +11,7 @@ The attack point type has an enum, defined [in C++](https://github.com/panda-re/
 
 The following code creates the Attack Point for querying the source code:
 
-[Type 0 - Function Arg](), uses this generic [AttackExpression function, which calls LavaAtpQuery](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/LavaMatchHandler.h#L214-L302)
+[Type 0 - Function Arg](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/FunctionArgHandler.h), uses this generic [AttackExpression function, which calls LavaAtpQuery](https://github.com/panda-re/lava/blob/master/tools/lavaTool/include/LavaMatchHandler.h#L214-L302)
 
 LavaTool first reads the `fninstr` file, which lists whitelisted functions that can be targeted. When iterating through the list of whitelisted functions, it adds an attack point query for each of the functions.
 
