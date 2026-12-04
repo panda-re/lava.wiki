@@ -8,7 +8,7 @@ If you already have a `.sif`, transfer it to your Torch scratch directory. If yo
 srun --ntasks=1 --cpus-per-task=2 --mem=8G --time=01:00:00 --pty bash
 mkdir -p "$SCRATCH/lava-hpc"
 cd "$SCRATCH/lava-hpc"
-apptainer pull lava.sif docker://registry.example.org/team/lava:tag
+apptainer pull lava.sif docker://pandare/lava:v3.3.6
 exit
 ```
 
