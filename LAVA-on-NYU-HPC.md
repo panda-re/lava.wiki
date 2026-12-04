@@ -1,5 +1,3 @@
-# LAVA on NYU Torch
-
 Reuse your existing LAVA image. Torch runs Docker images through Apptainer, which converts them to `.sif` files. Keep the image and job logs in your Torch scratch directory. NYU directs users to pull images and run containers on compute nodes. [NYU guide to Docker images with Apptainer](https://services.rt.nyu.edu/docs/hpc/tutorial_apptainer/docker_images/)
 
 ## Get the image onto Torch
